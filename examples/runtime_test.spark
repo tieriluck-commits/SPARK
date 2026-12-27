@@ -1,0 +1,11 @@
+spark {
+    create name = "Eclipse"
+    create age = 15
+
+    show(type(name))
+    show(type(age))
+    show(length(name))
+    show(number("25"))
+    show(string(100))
+    show(boolean(1))
+}

@@ -1,0 +1,62 @@
+
+{
+    "name": "spark-language-support",
+    "displayName": "SPARK Language Support",
+    "description": "Language support for the SPARK programming language.",
+    "version": "0.2.0",
+    "publisher": "spark-language",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Themes"
+    ],
+    "icon": "icons/spark-file.png",
+    "main": "./src/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "spark.runFile",
+                "title": "SPARK: Run File"
+            }
+        ],
+        "iconThemes": [
+            {
+                "id": "spark-seti",
+                "label": "SPARK Icons",
+                "path": "./icons/seti/vs-seti-icon-theme.json"
+            }
+        ],
+        "configuration": {
+            "title": "SPARK",
+            "properties": {
+                "spark.pythonPath": {
+                    "type": "string",
+                    "default": "python",
+                    "description": "Path or command used to run Python."
+                }
+            }
+        },
+        "languages": [
+            {
+                "id": "spark",
+                "aliases": [
+                    "SPARK",
+                    "spark"
+                ],
+                "extensions": [
+                    ".spark"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "spark",
+                "scopeName": "source.spark",
+                "path": "./syntaxes/spark.tmLanguage.json"
+            }
+        ]
+    }
+}

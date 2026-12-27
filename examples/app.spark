@@ -1,0 +1,8 @@
+
+spark {
+    create username = "Guest"
+
+    task greet() {
+        show("Hello, " + username)
+    }
+}

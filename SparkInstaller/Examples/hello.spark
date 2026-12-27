@@ -1,0 +1,4 @@
+spark {
+    show("Hello SPARK!")
+    show("My first program.")
+}

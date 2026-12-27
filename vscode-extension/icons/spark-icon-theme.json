@@ -1,0 +1,11 @@
+
+{
+    "iconDefinitions": {
+        "_spark": {
+            "iconPath": "./spark-file.png"
+        }
+    },
+    "fileExtensions": {
+        "spark": "_spark"
+    }
+}

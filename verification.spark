@@ -1,0 +1,20 @@
+spark {
+    create name = "Alex"
+    create age = 20
+
+    show("Hello " + name)
+    show(type(age))
+    show(number("25"))
+
+    task greet(person) {
+        show("Welcome " + person)
+    }
+
+    greet(name)
+
+    when age >= 18 {
+        show("Adult")
+    } otherwise {
+        show("Minor")
+    }
+}

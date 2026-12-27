@@ -1,0 +1,5 @@
+spark {
+    show("Starting...")
+    pause(0.05)
+    show("Two seconds later.")
+}

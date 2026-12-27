@@ -1,0 +1,13 @@
+spark {
+    create score = 10
+
+    show(score)
+
+    change score = 25
+
+    show(score)
+
+    change score = score + 5
+
+    show(score)
+}

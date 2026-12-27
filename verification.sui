@@ -1,0 +1,27 @@
+window Main {
+    title: "SPARK Verification"
+    width: 800
+    height: 500
+
+    container Layout {
+        direction: vertical
+        align: center
+        justify: center
+        gap: 16
+
+        text Greeting {
+            content: "SPARK UI is working!"
+            font_size: 28
+        }
+
+        button Start {
+            content: "Start"
+            action: greet
+        }
+
+        input Name {
+            placeholder: "Enter your name"
+            bind: username
+        }
+    }
+}

@@ -1,0 +1,43 @@
+
+window Main {
+    title: "SPARK Application"
+    width: 900
+    height: 600
+
+    container Content {
+        direction: vertical
+        align: center
+        justify: center
+        gap: 18
+
+        text Greeting {
+            content: "Welcome to SPARK!"
+            font_size: 36
+            color: "#ffffff"
+            weight: "700"
+        }
+
+        text Description {
+            content: "Create something amazing."
+            font_size: 16
+            color: "#999999"
+        }
+
+        input Username {
+            placeholder: "Enter your username"
+            width: 280
+            height: 42
+            radius: 8
+        }
+
+        button Start {
+            content: "Get Started"
+            width: 280
+            height: 46
+            background: "#ffffff"
+            color: "#101114"
+            radius: 8
+            font_size: 15
+        }
+    }
+}

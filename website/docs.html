@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official documentation for the SPARK programming language.">
+    <meta name="theme-color" content="#f5f4fc">
+    <title>Documentation | SPARK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">SPARK<span>.</span></a>
+
+        <nav class="main-nav" aria-label="Main">
+            <a href="index.html#features">Features</a>
+            <a href="index.html#examples">Examples</a>
+            <a href="docs.html" aria-current="page">Documentation</a>
+            <a href="index.html#ui-system">UI System</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Change theme">
+                <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+            </button>
+            <a class="nav-button" href="https://marketplace.visualstudio.com/items?itemName=spark-language.spark-language-support" target="_blank" rel="noopener noreferrer">Get SPARK</a>
+        </div>
+    </header>
+
+<main class="docs-layout">
+
+    <aside class="docs-sidebar">
+        <a href="index.html" class="docs-back">← Back to SPARK</a>
+
+        <p class="docs-sidebar-title">DOCUMENTATION</p>
+
+        <nav class="docs-nav">
+            <a href="#introduction">Introduction</a>
+            <a href="#installation">Running SPARK</a>
+            <a href="#program-structure">Program Structure</a>
+            <a href="#variables">Variables</a>
+            <a href="#data-types">Data Types</a>
+            <a href="#operators">Operators</a>
+            <a href="#output">Output</a>
+            <a href="#conditions">Conditions</a>
+            <a href="#loops">Loops</a>
+            <a href="#functions">Functions</a>
+            <a href="#builtins">Built-in Functions</a>
+            <a href="#comments">Comments</a>
+
+            <p class="docs-sidebar-title">UI SYSTEM</p>
+
+            <a href="#ui-system">Introduction</a>
+            <a href="#ui-properties">UI Properties</a>
+            <a href="#css">CSS Styling</a>
+
+            <p class="docs-sidebar-title">MORE</p>
+
+            <a href="#errors">Errors and Limitations</a>
+            <a href="#editor">VS Code Extension</a>
+            <a href="#next">What's Next?</a>
+        </nav>
+    </aside>
+
+    <section class="legal-content docs-content">
+
+        <span class="section-label">SPARK LANGUAGE</span>
+        <h1>Documentation</h1>
+        <p class="legal-updated">Official language reference</p>
+
+        <p>
+            Welcome to the official SPARK documentation.
+            This guide covers the language syntax, core features,
+            built-in functions, and desktop UI system.
+        </p>
+
+        <h2 id="introduction">1. Introduction</h2>
+
+        <p>
+            SPARK is a dynamically typed programming language
+            developed with Python. It includes a lexer, parser,
+            compiler, and virtual machine.
+        </p>
+
+        <p>
+            SPARK programs use the <code>.spark</code> file extension.
+            Every program starts with a <code>spark</code> block.
+        </p>
+
+        <h2 id="installation">2. Running SPARK</h2>
+
+        <p>
+            You can execute a SPARK source file from your terminal
+            using the Python interpreter:
+        </p>
+
+        <pre><code>python spark.py hello.spark</code></pre>
+
+        <p>
+            Replace <code>hello.spark</code> with the path to your
+            SPARK source file.
+        </p>
+
+        <p>
+            The file must use the <code>.spark</code> extension.
+        </p>
+
+        <h2 id="program-structure">3. Program Structure</h2>
+
+        <p>
+            Every SPARK program must begin with <code>spark</code>
+            followed by curly braces.
+        </p>
+
+        <pre><code>spark {
+    show("Hello, SPARK!")
+}</code></pre>
+
+        <p>
+            Statements inside the block are executed in order.
+        </p>
+
+        <h2 id="variables">4. Variables</h2>
+
+        <p>
+            Use <code>create</code> to declare a variable.
+            Use <code>change</code> to update an existing variable.
+        </p>
+
+        <pre><code>spark {
+    create name = "Alex"
+    create age = 18
+
+    show(name)
+    show(age)
+
+    change age = 19
+
+    show(age)
+}</code></pre>
+
+        <p>
+            SPARK uses dynamic typing. You do not need to declare
+            a variable's type.
+        </p>
+
+        <p>
+            The <code>change</code> statement requires an existing
+            variable.
+        </p>
+
+        <h2 id="data-types">5. Data Types</h2>
+
+        <p>SPARK supports four basic value types:</p>
+
+        <ul>
+            <li><code>number</code>, numeric values.</li>
+            <li><code>string</code>, text values.</li>
+            <li><code>boolean</code>, <code>true</code> or <code>false</code>.</li>
+            <li><code>null</code>, an empty or missing value.</li>
+        </ul>
+
+        <pre><code>spark {
+    create score = 100
+    create username = "Player"
+    create active = true
+    create result = null
+}</code></pre>
+
+        <h2 id="operators">6. Operators</h2>
+
+        <p>Arithmetic operators:</p>
+
+        <pre><code>+   Addition
+-   Subtraction
+*   Multiplication
+/   Division
+%   Modulo</code></pre>
+
+        <p>Comparison operators:</p>
+
+        <pre><code>==   Equal
+!=   Not equal
+>    Greater than
+<    Less than
+>=   Greater than or equal
+<=   Less than or equal</code></pre>
+
+        <p>Logical operators:</p>
+
+        <pre><code>&&   Logical AND
+||   Logical OR
+!    Logical NOT</code></pre>
+
+        <p>Example:</p>
+
+        <pre><code>spark {
+    create age = 20
+
+    show(age >= 18)
+}</code></pre>
+
+        <h2 id="output">7. Output</h2>
+
+        <p>
+            Use <code>show()</code> to display a value.
+            The value must be inside parentheses.
+        </p>
+
+        <pre><code>spark {
+    show("Hello world")
+    show(10 + 5)
+    show(true)
+}</code></pre>
+
+        <h2 id="conditions">8. Conditions</h2>
+
+        <p>
+            Use <code>when</code> to execute code when a condition
+            is true. Use <code>otherwise</code> for the alternative.
+        </p>
+
+        <pre><code>spark {
+    create score = 75
+
+    when score >= 60 {
+        show("You passed!")
+    } otherwise {
+        show("Try again.")
+    }
+}</code></pre>
+
+        <h2 id="loops">9. Loops</h2>
+
+        <p>
+            Use <code>repeat</code> to execute a block while
+            its condition remains true.
+        </p>
+
+        <pre><code>spark {
+    create count = 0
+
+    repeat count < 5 {
+        show(count)
+        change count = count + 1
+    }
+}</code></pre>
+
+        <h2 id="functions">10. Functions</h2>
+
+        <p>
+            Define a function with <code>task</code>.
+            Use <code>give</code> to return a value.
+        </p>
+
+        <pre><code>spark {
+    task greet(name) {
+        show("Hello " + name)
+    }
+
+    greet("Alex")
+}</code></pre>
+
+        <p>Functions can also return values:</p>
+
+        <pre><code>spark {
+    task add(a, b) {
+        give a + b
+    }
+
+    create result = add(10, 5)
+    show(result)
+}</code></pre>
+
+        <p>
+            A function can use <code>give</code> without an
+            expression to return <code>null</code>.
+        </p>
+
+        <pre><code>spark {
+    task finish() {
+        give
+    }
+
+    show(finish())
+}</code></pre>
+
+        <h2 id="builtins">11. Built-in Functions</h2>
+
+        <p>
+            SPARK includes built-in functions for working with
+            values and controlling execution.
+        </p>
+
+        <h3>type(value)</h3>
+        <p>Returns the type of a value.</p>
+
+        <pre><code>spark {
+    show(type(25))
+    show(type("Hello"))
+    show(type(true))
+    show(type(null))
+}</code></pre>
+
+        <h3>length(value)</h3>
+        <p>Returns the length of a string.</p>
+
+        <pre><code>spark {
+    show(length("SPARK"))
+}</code></pre>
+
+        <h3>number(value)</h3>
+        <p>Converts a compatible value to a number.</p>
+
+        <pre><code>spark {
+    show(number("42"))
+}</code></pre>
+
+        <h3>string(value)</h3>
+        <p>Converts a value to a string.</p>
+
+        <pre><code>spark {
+    show(string(100))
+}</code></pre>
+
+        <h3>boolean(value)</h3>
+        <p>Converts a value to a boolean.</p>
+
+        <pre><code>spark {
+    show(boolean(1))
+}</code></pre>
+
+        <h3>pause(seconds)</h3>
+        <p>
+            Pauses program execution for the specified number
+            of seconds. The value must be a finite, non-negative number.
+        </p>
+
+        <pre><code>spark {
+    pause(1)
+    show("Finished waiting")
+}</code></pre>
+
+        <h2 id="comments">12. Comments</h2>
+
+        <p>
+            Use <code>//</code> to write a single-line comment.
+        </p>
+
+        <pre><code>spark {
+    // This is a comment
+    show("Hello!")
+}</code></pre>
+
+        <h2 id="ui-system">13. SPARK UI System</h2>
+
+        <p>
+            SPARK includes a desktop UI system that uses
+            <code>.sui</code> files. It supports windows, text,
+            buttons, inputs, images, and containers.
+        </p>
+
+        <p>
+            UI files use a component-based syntax. Each component
+            has a block containing its properties and, when supported,
+            child components. Component names are optional.
+        </p>
+
+        <h3>Basic window</h3>
+
+        <pre><code>window Main {
+    title: "My Application"
+    width: 900
+    height: 600
+}</code></pre>
+
+        <p>
+            A window requires a title, width, and height.
+            The renderer requires a width of at least 200
+            and a height of at least 150.
+        </p>
+
+        <h3>Text</h3>
+
+        <pre><code>window Main {
+    title: "Text Example"
+    width: 800
+    height: 500
+
+    text Greeting {
+        content: "Welcome to SPARK"
+        font_size: 24
+        color: "#ffffff"
+        align: "center"
+        weight: "bold"
+    }
+}</code></pre>
+
+        <h3>Button</h3>
+
+        <pre><code>window Main {
+    title: "Button Example"
+    width: 800
+    height: 500
+
+    button Start {
+        content: "Click me"
+        action: greet
+        background: "#8064d8"
+        color: "#ffffff"
+        radius: 8
+    }
+}</code></pre>
+
+        <p>
+            The <code>action</code> property refers to a function
+            in the SPARK virtual machine. Write the function name
+            without quotation marks.
+        </p>
+
+        <p>
+            Button actions call the function without arguments.
+            The function must exist in the VM before the UI starts.
+        </p>
+
+        <h3>Input</h3>
+
+        <pre><code>window Main {
+    title: "Input Example"
+    width: 800
+    height: 500
+
+    input Username {
+        placeholder: "Enter your name"
+        value: "Guest"
+        bind: username
+        width: 280
+    }
+}</code></pre>
+
+        <p>
+            The <code>bind</code> property connects the input
+            to an existing global variable in the SPARK virtual machine.
+            When the user changes the input, its value is sent
+            to that variable as a string.
+        </p>
+
+        <h3>Image</h3>
+
+        <pre><code>window Main {
+    title: "Image Example"
+    width: 800
+    height: 500
+
+    image Logo {
+        source: "assets/logo.png"
+        alt: "Application logo"
+        width: 200
+        height: 200
+        fit: "contain"
+    }
+}</code></pre>
+
+        <h3>Container</h3>
+
+        <pre><code>window Main {
+    title: "Container Example"
+    width: 800
+    height: 500
+
+    container Content {
+        direction: vertical
+        align: center
+        justify: center
+        gap: 12
+        padding: 20
+
+        text Greeting {
+            content: "My Application"
+        }
+
+        button Start {
+            content: "Start"
+        }
+    }
+}</code></pre>
+
+        <h2 id="ui-properties">14. UI Properties</h2>
+
+        <p>Window properties:</p>
+        <ul>
+            <li><code>title</code></li>
+            <li><code>width</code></li>
+            <li><code>height</code></li>
+        </ul>
+
+        <p>Container properties:</p>
+        <ul>
+            <li><code>direction</code>: vertical or horizontal.</li>
+            <li><code>align</code>: start, center, end, stretch.</li>
+            <li><code>justify</code>: start, center, end, between.</li>
+            <li><code>gap</code>: spacing between children.</li>
+            <li><code>width</code>, <code>height</code>, <code>padding</code>.</li>
+        </ul>
+
+        <p>Text properties:</p>
+        <ul>
+            <li><code>content</code></li>
+            <li><code>font_size</code></li>
+            <li><code>color</code></li>
+            <li><code>align</code></li>
+            <li><code>weight</code></li>
+        </ul>
+
+        <p>Button properties:</p>
+        <ul>
+            <li><code>content</code>, <code>action</code></li>
+            <li><code>width</code>, <code>height</code>, <code>padding</code></li>
+            <li><code>background</code>, <code>color</code></li>
+            <li><code>radius</code>, <code>font_size</code>, <code>disabled</code></li>
+        </ul>
+
+        <p>Input properties:</p>
+        <ul>
+            <li><code>type</code>, <code>placeholder</code>, <code>value</code></li>
+            <li><code>bind</code></li>
+            <li><code>width</code>, <code>height</code>, <code>padding</code></li>
+            <li><code>background</code>, <code>color</code>, <code>radius</code></li>
+            <li><code>disabled</code></li>
+        </ul>
+
+        <p>Image properties:</p>
+        <ul>
+            <li><code>source</code>, <code>alt</code></li>
+            <li><code>width</code>, <code>height</code></li>
+            <li><code>fit</code></li>
+        </ul>
+
+        <h2 id="css">15. Styling with CSS</h2>
+
+        <p>
+            SPARK UI uses CSS to style desktop interfaces.
+            The UI renderer requires an existing CSS file.
+        </p>
+
+        <p>
+            You can create a file named <code>style.css</code>
+            and pass its path to the UI renderer.
+        </p>
+
+        <pre><code>/* style.css */
+
+.spark-input {
+    border: 1px solid #444;
+    outline: none;
+    font-size: 14px;
+}
+
+.spark-input:focus {
+    border-color: #8064d8;
+}
+
+.spark-input:disabled,
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}</code></pre>
+
+        <p>
+            You can use standard CSS rules to customize
+            the generated interface.
+        </p>
+
+        <h2 id="errors">16. Errors and Limitations</h2>
+
+        <p>
+            SPARK reports errors when it encounters invalid syntax,
+            undefined variables, invalid operations, or invalid
+            built-in function arguments.
+        </p>
+
+        <p>
+            The language currently supports numbers, strings,
+            booleans, and null values. Collection literals
+            such as lists and dictionaries are not part of
+            the documented language syntax.
+        </p>
+
+        <p>
+            The UI system supports a defined set of components
+            and properties. Button actions call functions
+            without arguments. Input bindings update existing
+            global variables using string values.
+        </p>
+
+        <p>
+            The command-line interpreter executes <code>.spark</code>
+            files. UI files use the separate UI parser and renderer.
+        </p>
+
+        <h2 id="editor">17. Visual Studio Code</h2>
+
+        <p>
+            You can install SPARK Language Support from the
+            Visual Studio Code Marketplace.
+        </p>
+
+        <a
+            href="https://marketplace.visualstudio.com/items?itemName=spark-language.spark-language-support"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button button-primary">
+            Get SPARK Extension
+        </a>
+
+        <h2 id="next">18. What's Next?</h2>
+
+        <p>
+            Explore the language, write your first program,
+            and experiment with the desktop UI system.
+        </p>
+
+        <a href="index.html" class="button button-primary legal-back">
+            Back to Home
+        </a>
+
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 SPARK Language. All rights reserved.</p>
+    <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="docs.html">Documentation</a>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

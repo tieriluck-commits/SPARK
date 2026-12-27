@@ -1,0 +1,10 @@
+spark {
+    create score = 10
+
+    task update() {
+        change score = 50
+    }
+
+    update()
+    show(score)
+}

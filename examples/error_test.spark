@@ -1,0 +1,7 @@
+spark {
+    when true {
+        show("Hello")
+    } otherwise {
+        show("Abc")
+    }
+}

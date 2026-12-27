@@ -1,0 +1,90 @@
+
+{
+    "scopeName": "source.spark",
+    "patterns": [
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#numbers"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#constants"
+        },
+        {
+            "include": "#builtins"
+        },
+        {
+            "include": "#functions"
+        },
+        {
+            "include": "#operators"
+        },
+        {
+            "include": "#identifiers"
+        }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.double-slash.spark",
+                    "match": "//.*$"
+                }
+            ]
+        },
+        "strings": {
+            "name": "string.quoted.double.spark",
+            "begin": "\"",
+            "end": "\"",
+            "patterns": [
+                {
+                    "name": "constant.character.escape.spark",
+                    "match": "\\\\."
+                }
+            ]
+        },
+        "numbers": {
+            "name": "constant.numeric.spark",
+            "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        },
+        "keywords": {
+            "name": "keyword.control.spark",
+            "match": "\\b(spark|create|show|when|otherwise|task|give|repeat)\\b"
+        },
+        "constants": {
+            "name": "constant.language.spark",
+            "match": "\\b(true|false|null)\\b"
+        },
+        "builtins": {
+            "name": "support.function.spark",
+            "match": "\\b(type|length|number|string|boolean|pause)\\b(?=\\s*\\()"
+        },
+        "functions": {
+            "patterns": [
+                {
+                    "name": "entity.name.function.spark",
+                    "match": "(?<=\\btask\\s)\\w+"
+                },
+                {
+                    "name": "variable.function.spark",
+                    "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*\\()"
+                }
+            ]
+        },
+        "operators": {
+            "name": "keyword.operator.spark",
+            "match": "==|!=|<=|>=|\\+|-|\\*|/|%|=|<|>|!"
+        },
+        "identifiers": {
+            "name": "variable.other.spark",
+            "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+        }
+    }
+}

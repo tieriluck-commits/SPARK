@@ -1,0 +1,22 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\spark.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\**\*.*" />
+    <Resource Include="Runtime\spark.exe" />
+    <Resource Include="Examples\hello.spark" />
+    <Resource Include="Studio\SPARKStudio.exe" />
+    <Resource Include="Studio\studio-internal.zip" />
+  </ItemGroup>
+
+</Project>

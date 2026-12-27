@@ -1,0 +1,142 @@
+* { box-sizing: border-box; }
+
+:root {
+    --editor: #1e1e1e;
+    --chrome: #181818;
+    --line: #2b2b2b;
+    --hover: #2a2a2a;
+    --text: #d4d4d4;
+    --muted: #858585;
+    --flame: #f59e0b;
+    font-family: "Gantari", "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--chrome);
+    color-scheme: dark;
+}
+
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+#app { display: flex; flex-direction: column; }
+
+button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline-offset: -1px; }
+
+/* barra in alto */
+.topbar {
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 10px 0 13px;
+    border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 9px; margin-right: 22px; }
+.brand img { display: block; }
+.brand-name { font-size: 14px; font-weight: 700; }
+
+.filemenu { display: flex; gap: 2px; }
+.filemenu button { height: 28px; padding: 0 10px; border-radius: 4px; }
+.filemenu button:hover { background: var(--hover); color: #fff; }
+
+.run { margin-left: auto; height: 28px; padding: 0 12px; border-radius: 4px; color: #89d185; font-weight: 700; }
+.run:hover { background: var(--hover); }
+.run:active, .filemenu button:active { background: #333; }
+
+/* barra laterale stretta */
+.layout { flex: 1; min-height: 0; display: flex; }
+.rail {
+    width: 46px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--line);
+    padding-top: 4px;
+}
+.rail a { position: relative; height: 44px; display: grid; place-items: center; color: var(--muted); }
+.rail a:hover { color: #fff; }
+.rail svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.rail a::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 44px;
+    z-index: 50;
+    padding: 4px 8px;
+    border: 1px solid #454545;
+    border-radius: 3px;
+    background: #252526;
+    color: var(--text);
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+}
+.rail a:hover::after, .rail a:focus-visible::after { opacity: 1; transition: opacity .1s .3s; }
+
+/* editor e output, a filo */
+.workspace { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.editor-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--editor); }
+
+.panel-header {
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    background: var(--chrome);
+}
+.tab {
+    display: flex;
+    align-items: center;
+    min-width: 150px;
+    padding: 0 16px;
+    border-top: 1px solid var(--flame);
+    border-right: 1px solid var(--line);
+    background: var(--editor);
+    color: #fff;
+}
+#fileStatus { align-self: center; padding-right: 14px; color: var(--muted); font-size: 12px; }
+#editor { flex: 1; min-height: 0; width: 100%; }
+
+.output-panel { height: 180px; flex-shrink: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.output-header {
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    font-weight: 600;
+}
+#clearButton { color: var(--muted); font-size: 12px; font-weight: 400; }
+#clearButton:hover { color: #fff; }
+
+#output {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    margin: 0;
+    padding: 4px 14px 10px;
+    font-family: "Martian Mono", Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+#output:empty::before { content: "Program output will appear here."; color: var(--muted); }
+#output.error { color: #f48771; }
+
+.statusbar {
+    height: 23px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background { background-color: var(--editor) !important; }

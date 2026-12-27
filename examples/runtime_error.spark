@@ -1,0 +1,7 @@
+spark {
+    task test() {
+        pause(-5)
+    }
+
+    test()
+}
