@@ -1,3 +1,4 @@
+
 import * as monaco from "monaco-editor";
 
 import { Registry } from "vscode-textmate";
@@ -41,11 +42,60 @@ const clearButton = document.getElementById("clearButton");
 const saveAsButton = document.getElementById("saveAsButton");
 
 
+const FILES = {
+    spark: {
+        name: "app.spark",
+        extension: ".spark",
+        language: "spark",
+        initial: [
+            "spark {",
+            "    create username = \"Guest\"",
+            "",
+            "    show(\"Hello, \" + username)",
+            "}"
+        ].join("\n")
+    },
+
+    sui: {
+        name: "app.sui",
+        extension: ".sui",
+        language: "sui",
+        initial: [
+            "window Main {",
+            "    title: \"My SPARK App\"",
+            "    width: 600",
+            "    height: 400",
+            "",
+            "    container Content {",
+            "        direction: vertical",
+            "        align: center",
+            "        gap: 16",
+            "",
+            "        text Greeting {",
+            "            content: \"Hello from SPARK!\"",
+            "        }",
+            "    }",
+            "}"
+        ].join("\n")
+    },
+
+    css: {
+        name: "style.css",
+        extension: ".css",
+        language: "css",
+        initial: ""
+    }
+};
+
+
 let editor = null;
-let currentPath = null;
-let dirty = false;
+let activeFile = "spark";
 let apiReady = false;
 let dialogOpen = false;
+
+const models = {};
+const fileStates = {};
+const tabButtons = {};
 
 
 function setStatus(message) {
@@ -61,24 +111,109 @@ function showOutput(message, type = "") {
 }
 
 
-function markChanged() {
-    dirty = true;
-    fileStatusElement.textContent = "Modified";
+function getFileState(type = activeFile) {
+    return fileStates[type];
 }
 
 
-function setFileState(name, path = null) {
-    fileNameElement.textContent = name;
-    currentPath = path;
-    dirty = false;
-    fileStatusElement.textContent = "Ready";
+function getFileModel(type = activeFile) {
+    return models[type];
+}
+
+
+function markChanged(type) {
+    const state = getFileState(type);
+
+    if (!state) return;
+
+    state.dirty = true;
+
+    updateTab(type);
+
+    if (type === activeFile) {
+        fileStatusElement.textContent = "Modified";
+    }
+}
+
+
+function updateTab(type) {
+    const state = getFileState(type);
+    const button = tabButtons[type];
+
+    if (!state || !button) return;
+
+    const name = state.name;
+    const modified = state.dirty ? " ●" : "";
+
+    button.textContent = name + modified;
+    button.classList.toggle("active", type === activeFile);
+    button.classList.toggle("modified", state.dirty);
+}
+
+
+function updateAllTabs() {
+    for (const type of Object.keys(FILES)) {
+        updateTab(type);
+    }
+}
+
+
+function setActiveFile(type) {
+    if (!models[type]) return;
+
+    activeFile = type;
+
+    editor.setModel(models[type]);
+
+    const state = getFileState(type);
+
+    fileNameElement.textContent = state.name;
+    fileStatusElement.textContent = state.dirty
+        ? "Modified"
+        : "Ready";
+
+    updateAllTabs();
+    editor.focus();
+}
+
+
+function setFileState(type, name, path = null) {
+    const state = getFileState(type);
+
+    state.name = name;
+    state.path = path;
+    state.dirty = false;
+
+    updateTab(type);
+
+    if (type === activeFile) {
+        fileNameElement.textContent = name;
+        fileStatusElement.textContent = "Ready";
+    }
+}
+
+
+function getFileTypeFromExtension(extension) {
+    const normalized = String(extension || "").toLowerCase();
+
+    if (normalized === ".spark") return "spark";
+    if (normalized === ".sui") return "sui";
+    if (normalized === ".css") return "css";
+
+    return null;
 }
 
 
 function setEditorError(result) {
-    const model = editor.getModel();
+    const model = getFileModel();
 
-    monaco.editor.setModelMarkers(model, "spark", []);
+    if (!model) return;
+
+    monaco.editor.setModelMarkers(
+        model,
+        "spark",
+        []
+    );
 
     if (!result || result.success || !result.location) {
         return;
@@ -88,25 +223,28 @@ function setEditorError(result) {
         /Line\s+(\d+)(?:,\s*Column\s+(\d+))?/i
     );
 
-    if (!match) {
-        return;
-    }
+    if (!match) return;
 
     const line = Number(match[1]);
     const column = Number(match[2] || 1);
 
-    monaco.editor.setModelMarkers(model, "spark", [
-        {
-            severity: monaco.MarkerSeverity.Error,
-            message: `${result.category || "SPARK"} Error: ${result.error}`,
-            startLineNumber: line,
-            endLineNumber: line,
-            startColumn: column,
-            endColumn: column + 1
-        }
-    ]);
+    monaco.editor.setModelMarkers(
+        model,
+        "spark",
+        [
+            {
+                severity: monaco.MarkerSeverity.Error,
+                message: `${result.category || "Error"}: ${result.error}`,
+                startLineNumber: line,
+                endLineNumber: line,
+                startColumn: column,
+                endColumn: column + 1
+            }
+        ]
+    );
 
     editor.revealLineInCenter(line);
+
     editor.setPosition({
         lineNumber: line,
         column
@@ -203,20 +341,90 @@ function registerSparkLanguage() {
 }
 
 
+function registerSUILanguage() {
+    monaco.languages.register({
+        id: "sui"
+    });
+
+    monaco.languages.setLanguageConfiguration(
+        "sui",
+        {
+            brackets: [
+                ["{", "}"]
+            ],
+            autoClosingPairs: [
+                { open: "{", close: "}" },
+                { open: '"', close: '"' }
+            ],
+            surroundingPairs: [
+                { open: "{", close: "}" },
+                { open: '"', close: '"' }
+            ],
+            indentationRules: {
+                increaseIndentPattern: /^\s*[a-zA-Z_][\w-]*(?:\s+[\w-]+)?\s*\{\s*$/,
+                decreaseIndentPattern: /^\s*\}/
+            }
+        }
+    );
+
+    monaco.languages.setMonarchTokensProvider(
+        "sui",
+        {
+            defaultToken: "",
+            tokenPostfix: ".sui",
+
+            keywords: [
+                "window",
+                "container",
+                "text",
+                "button",
+                "image",
+                "input",
+                "true",
+                "false",
+                "null"
+            ],
+
+            tokenizer: {
+                root: [
+                    [/\/\/.*$/, "comment"],
+                    [/"([^"\\]|\\.)*$/, "string.invalid"],
+                    [/"([^"\\]|\\.)*"/, "string"],
+                    [/\b\d+(\.\d+)?\b/, "number"],
+                    [/[{}]/, "delimiter.bracket"],
+                    [/:/, "delimiter"],
+                    [/[a-zA-Z_][\w-]*/, {
+                        cases: {
+                            "@keywords": "keyword",
+                            "@default": "identifier"
+                        }
+                    }]
+                ]
+            }
+        }
+    );
+}
+
+
 async function registerTextMateGrammar() {
     const wasmResponse = await fetch(onigWasmUrl);
 
     if (!wasmResponse.ok) {
-        throw new Error("Unable to load the SPARK syntax engine.");
+        throw new Error(
+            "Unable to load the SPARK syntax engine."
+        );
     }
 
-    await loadWASM(await wasmResponse.arrayBuffer());
+    await loadWASM(
+        await wasmResponse.arrayBuffer()
+    );
 
     const registry = new Registry({
         onigLib: Promise.resolve({
             createOnigScanner(patterns) {
                 return new OnigScanner(patterns);
             },
+
             createOnigString(value) {
                 return new OnigString(value);
             }
@@ -400,103 +608,143 @@ function registerIntelliSense() {
         }))
     ];
 
-    monaco.languages.registerCompletionItemProvider("spark", {
-        triggerCharacters: "abcdefghijklmnopqrstuvwxyz".split(""),
+    monaco.languages.registerCompletionItemProvider(
+        "spark",
+        {
+            triggerCharacters: "abcdefghijklmnopqrstuvwxyz".split(""),
 
-        provideCompletionItems(model, position) {
-            const word = model.getWordUntilPosition(position);
+            provideCompletionItems(model, position) {
+                const word = model.getWordUntilPosition(position);
 
-            const range = new monaco.Range(
-                position.lineNumber,
-                word.startColumn,
-                position.lineNumber,
-                position.column
-            );
+                const range = new monaco.Range(
+                    position.lineNumber,
+                    word.startColumn,
+                    position.lineNumber,
+                    position.column
+                );
 
-            const suggestions = allItems.map(item => ({
-                ...item,
-                range
-            }));
-
-            return {
-                suggestions
-            };
+                return {
+                    suggestions: allItems.map(item => ({
+                        ...item,
+                        range
+                    }))
+                };
+            }
         }
-    });
+    );
+}
+
+
+function createTabs() {
+    const tabsContainer = document.getElementById("editorTabs");
+
+    if (!tabsContainer) {
+        throw new Error("Editor tabs container not found.");
+    }
+
+    for (const [type, config] of Object.entries(FILES)) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "editor-tab";
+
+        button.addEventListener(
+            "click",
+            () => setActiveFile(type)
+        );
+
+        tabsContainer.appendChild(button);
+
+        tabButtons[type] = button;
+    }
+
+    updateAllTabs();
+}
+
+
+function createModels() {
+    for (const [type, config] of Object.entries(FILES)) {
+        models[type] = monaco.editor.createModel(
+            config.initial,
+            config.language
+        );
+
+        fileStates[type] = {
+            name: config.name,
+            path: null,
+            dirty: false
+        };
+
+        models[type].onDidChangeContent(() => {
+            markChanged(type);
+        });
+    }
 }
 
 
 function createEditor() {
-    editor = monaco.editor.create(editorElement, {
-        value: [
-            "spark {",
-            "    create username = \"Guest\"",
-            "",
-            "    show(\"Hello, \" + username)",
-            "}"
-        ].join("\n"),
+    editor = monaco.editor.create(
+        editorElement,
+        {
+            model: models.spark,
+            theme: "spark-dark",
 
-        language: "spark",
-        theme: "spark-dark",
+            automaticLayout: true,
+            fontFamily: "Consolas, 'Courier New', monospace",
+            fontSize: 14,
+            lineHeight: 25,
+            tabSize: 4,
+            insertSpaces: true,
 
-        automaticLayout: true,
-        fontFamily: "Consolas, 'Courier New', monospace",
-        fontSize: 14,
-        lineHeight: 25,
-        tabSize: 4,
-        insertSpaces: true,
+            minimap: {
+                enabled: false
+            },
 
-        minimap: {
-            enabled: false
-        },
+            scrollBeyondLastLine: false,
+            smoothScrolling: true,
+            cursorBlinking: "smooth",
+            cursorSmoothCaretAnimation: "on",
+            renderLineHighlight: "line",
+            roundedSelection: true,
 
-        scrollBeyondLastLine: false,
-        smoothScrolling: true,
-        cursorBlinking: "smooth",
-        cursorSmoothCaretAnimation: "on",
-        renderLineHighlight: "line",
-        roundedSelection: true,
+            padding: {
+                top: 18,
+                bottom: 18
+            },
 
-        padding: {
-            top: 18,
-            bottom: 18
-        },
+            guides: {
+                indentation: true,
+                bracketPairs: true,
+                highlightActiveIndentation: true
+            },
 
-        guides: {
-            indentation: true,
-            bracketPairs: true,
-            highlightActiveIndentation: true
-        },
+            bracketPairColorization: {
+                enabled: true
+            },
 
-        bracketPairColorization: {
-            enabled: true
-        },
+            autoIndent: "advanced",
+            formatOnPaste: true,
+            formatOnType: true,
 
-        autoIndent: "advanced",
-        formatOnPaste: true,
-        formatOnType: true,
+            suggest: {
+                preview: true,
+                showKeywords: true,
+                showSnippets: true,
+                showFunctions: true,
+                filterGraceful: true
+            },
 
-        suggest: {
-            preview: true,
-            showKeywords: true,
-            showSnippets: true,
-            showFunctions: true,
-            filterGraceful: true
-        },
+            quickSuggestions: {
+                other: true,
+                comments: false,
+                strings: false
+            },
 
-        quickSuggestions: {
-            other: true,
-            comments: false,
-            strings: false
-        },
-
-        quickSuggestionsDelay: 0,
-        suggestOnTriggerCharacters: true,
-
-        wordBasedSuggestions: "off"
-    });
-
-    editor.onDidChangeModelContent(markChanged);
+            quickSuggestionsDelay: 0,
+            suggestOnTriggerCharacters: true,
+            wordBasedSuggestions: "off"
+        }
+    );
 
     editor.addCommand(
         monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS,
@@ -512,7 +760,7 @@ function createEditor() {
 
     editor.addCommand(
         monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter,
-        runCode
+        runApplication
     );
 
     editor.focus();
@@ -545,48 +793,60 @@ async function getPythonAPI() {
     }
 
     if (!window.pywebview || !window.pywebview.api) {
-        throw new Error("SPARK Studio Python API is unavailable.");
+        throw new Error(
+            "SPARK Studio Python API is unavailable."
+        );
     }
 
     return window.pywebview.api;
 }
 
 
-async function runCode() {
-    const source = editor.getValue();
-
-    setStatus("Running...");
+async function runApplication() {
+    setStatus("Running application...");
     fileStatusElement.textContent = "Executing";
 
-    monaco.editor.setModelMarkers(
-        editor.getModel(),
-        "spark",
-        []
-    );
+    for (const type of Object.keys(FILES)) {
+        monaco.editor.setModelMarkers(
+            models[type],
+            "spark",
+            []
+        );
+    }
 
     try {
         const api = await getPythonAPI();
-        const result = await api.run_code(source);
+
+        const result = await api.run_application(
+            models.spark.getValue(),
+            models.sui.getValue(),
+            models.css.getValue()
+        );
 
         if (result.success) {
             showOutput(
-                result.output || "Program executed successfully. No output."
+                result.output ||
+                "Application launched successfully."
             );
 
-            setStatus("Execution completed");
+            setStatus("Application launched");
         } else {
             const errorText =
-                `${result.category || "SPARK"} Error: ${result.error}` +
+                `${result.category || "Application"} Error: ${result.error}` +
                 (result.location ? `\n${result.location}` : "");
 
-            showOutput(
-                result.output
-                    ? `${result.output}\n\n${errorText}`
-                    : errorText,
-                "error"
-            );
+            showOutput(errorText, "error");
 
-            setEditorError(result);
+            const category = String(result.category || "").toLowerCase();
+
+            if (category.includes("sui")) {
+                setActiveFile("sui");
+                setEditorError(result);
+            } else if (category.includes("spark")) {
+                setActiveFile("spark");
+                setEditorError(result);
+            }
+
             setStatus("Execution failed");
         }
     } catch (error) {
@@ -594,38 +854,64 @@ async function runCode() {
         setStatus("Studio error");
     }
 
-    fileStatusElement.textContent = dirty ? "Modified" : "Ready";
+    const state = getFileState();
+
+    fileStatusElement.textContent = state.dirty
+        ? "Modified"
+        : "Ready";
 }
 
 
 async function openFile() {
     if (dialogOpen) return;
+
     dialogOpen = true;
 
     try {
         const api = await getPythonAPI();
         const result = await api.open_file();
 
-        if (result.cancelled) {
-            return;
-        }
+        if (result.cancelled) return;
 
         if (!result.success) {
             showOutput(result.error, "error");
             return;
         }
 
-        editor.setValue(result.content);
-        setFileState(result.name, result.path);
+        const type = getFileTypeFromExtension(
+            result.extension
+        );
+
+        if (!type) {
+            showOutput(
+                "Unsupported file type.",
+                "error"
+            );
+            return;
+        }
+
+        if (!confirmDiscardChanges(type)) {
+    return;
+}
+
+        models[type].setValue(result.content);
+
+        setFileState(
+            type,
+            result.name,
+            result.path
+        );
+
+        setActiveFile(type);
 
         monaco.editor.setModelMarkers(
-            editor.getModel(),
+            models[type],
             "spark",
             []
         );
 
         showOutput("");
-        setStatus("File opened");
+        setStatus(`${result.name} opened`);
     } catch (error) {
         showOutput(String(error), "error");
     } finally {
@@ -636,28 +922,34 @@ async function openFile() {
 
 async function saveFile(saveAs = false) {
     if (dialogOpen) return;
+
     dialogOpen = true;
 
     try {
         const api = await getPythonAPI();
+        const state = getFileState();
 
         const result = await api.save_file(
-            editor.getValue(),
-            currentPath,
-            saveAs
+            getFileModel().getValue(),
+            state.path,
+            saveAs,
+            FILES[activeFile].extension
         );
 
-        if (result.cancelled) {
-            return;
-        }
+        if (result.cancelled) return;
 
         if (!result.success) {
             showOutput(result.error, "error");
             return;
         }
 
-        setFileState(result.name, result.path);
-        setStatus("File saved");
+        setFileState(
+            activeFile,
+            result.name,
+            result.path
+        );
+
+        setStatus(`${result.name} saved`);
     } catch (error) {
         showOutput(String(error), "error");
     } finally {
@@ -665,12 +957,42 @@ async function saveFile(saveAs = false) {
     }
 }
 
+function confirmDiscardChanges(type) {
+    const state = getFileState(type);
+
+    if (!state || !state.dirty) {
+        return true;
+    }
+
+    return window.confirm(
+        `You have unsaved changes in ${state.name}. Continue and discard them?`
+    );
+}
+
 
 function newFile() {
-    editor.setValue("");
-    setFileState("untitled.spark");
+    const type = activeFile;
+    const config = FILES[type];
+    if (!confirmDiscardChanges(type)) {
+    return;
+}
+
+    models[type].setValue("");
+
+    setFileState(
+        type,
+        `untitled${config.extension}`,
+        null
+    );
+
+    monaco.editor.setModelMarkers(
+        models[type],
+        "spark",
+        []
+    );
+
     showOutput("");
-    setStatus("New file");
+    setStatus(`New ${type.toUpperCase()} file`);
     editor.focus();
 }
 
@@ -682,18 +1004,33 @@ function clearOutput() {
 
 async function initialize() {
     registerSparkLanguage();
+    registerSUILanguage();
     registerIntelliSense();
 
     await registerTextMateGrammar();
 
+    createModels();
     createEditor();
+    createTabs();
 
     newButton.addEventListener("click", newFile);
     openButton.addEventListener("click", openFile);
-    saveButton.addEventListener("click", () => saveFile(false));
-    saveAsButton.addEventListener("click", () => saveFile(true));
-    runButton.addEventListener("click", runCode);
-    clearButton.addEventListener("click", clearOutput);
+    saveButton.addEventListener(
+        "click",
+        () => saveFile(false)
+    );
+    saveAsButton.addEventListener(
+        "click",
+        () => saveFile(true)
+    );
+    runButton.addEventListener(
+        "click",
+        runApplication
+    );
+    clearButton.addEventListener(
+        "click",
+        clearOutput
+    );
 
     await waitForPythonAPI();
 

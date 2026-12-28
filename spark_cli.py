@@ -9,7 +9,7 @@ from src.compiler import Compiler, CompilerError
 from src.vm import VirtualMachine, VMError
 
 
-VERSION = "0.4.0"
+VERSION = "0.4.2"
 
 
 def print_version():

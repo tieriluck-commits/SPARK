@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -20,17 +19,19 @@
         <a href="index.html" class="logo">SPARK<span>.</span></a>
 
         <nav class="main-nav" aria-label="Main">
+            <a href="#install">Install</a>
             <a href="#features">Features</a>
             <a href="#examples">Examples</a>
             <a href="docs.html">Documentation</a>
             <a href="#ui-system">UI System</a>
+            <a href="downloads.html">Downloads</a>
         </nav>
 
         <div class="nav-actions">
             <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Change theme">
                 <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
             </button>
-            <a class="nav-button" href="https://marketplace.visualstudio.com/items?itemName=spark-language.spark-language-support" target="_blank" rel="noopener noreferrer">Get SPARK</a>
+            <a class="nav-button" href="downloads.html">Get SPARK</a>
         </div>
     </header>
 
@@ -48,7 +49,7 @@
                 </p>
 
                 <div class="hero-actions">
-                    <a href="https://marketplace.visualstudio.com/items?itemName=spark-language.spark-language-support" class="primary-button" target="_blank" rel="noopener noreferrer">Install for VS Code</a>
+                    <a href="#install" class="primary-button">Install SPARK 0.4.1</a>
                     <a href="docs.html" class="secondary-button">Explore the docs</a>
                 </div>
 
@@ -180,6 +181,49 @@
             </p>
         </section>
 
+        <section class="install" id="install">
+            <h2>Install SPARK 0.4.1</h2>
+            <p class="section-description">The latest version, for Windows 10 and 11 (64-bit). One installer sets up the language, the runtime, SPARK Studio and an example program.</p>
+
+            <div class="install-grid">
+                <div class="download-panel">
+                    <h3>SPARK-Setup-0.4.1.exe</h3>
+                    <a class="primary-button" href="https://github.com/tieriluck-commits/SPARK/releases/download/v0.4.1/SPARK-Setup-0.4.1.exe">Download for Windows</a>
+                    <p><a href="https://github.com/tieriluck-commits/SPARK/releases/tag/v0.4.1" target="_blank" rel="noopener noreferrer">Release notes on GitHub</a></p>
+                    <p><a href="downloads.html">All versions</a></p>
+                    <ul>
+                        <li><b>SPARK language and runtime</b> to write and run programs</li>
+                        <li><b>SPARK Studio</b>, a desktop code editor</li>
+                        <li><b>Examples</b> to get started</li>
+                        <li><a href="https://marketplace.visualstudio.com/items?itemName=spark-language.spark-language-support" target="_blank" rel="noopener noreferrer"><b>VS Code extension</b></a>, installed from the Marketplace</li>
+                    </ul>
+                </div>
+
+                <ol class="steps">
+                    <li>
+                        <h3>Download the installer</h3>
+                        <p>Get <code>SPARK-Setup-0.4.1.exe</code> with the download button.</p>
+                    </li>
+                    <li>
+                        <h3>Check the file (optional)</h3>
+                        <p>In PowerShell, from your Downloads folder, run:</p>
+                        <div class="example-code"><pre><code>Get-FileHash .\SPARK-Setup-0.4.1.exe -Algorithm SHA256</code></pre></div>
+                        <p>The result must match this SHA-256 checksum:</p>
+                        <div class="example-code"><pre><code>FF56C9E63C47508A6695B2B29D5D6296586468F3938A8E428E23F72BDBEC6235</code></pre></div>
+                    </li>
+                    <li>
+                        <h3>Run the installer</h3>
+                        <p>Open the file and follow the instructions.</p>
+                    </li>
+                    <li>
+                        <h3>Start using SPARK</h3>
+                        <p>Open SPARK Studio from the desktop, or open a new terminal in the installation folder and run:</p>
+                        <div class="example-code"><pre><code>spark examples\hello.spark</code></pre></div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
         <section class="docs" id="docs">
             <h2>Ready to get started?</h2>
 
@@ -201,6 +245,7 @@
 
         <div class="footer-links">
             <a href="docs.html">Documentation</a>
+            <a href="downloads.html">Downloads</a>
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms.html">Terms of Use</a>
         </div>

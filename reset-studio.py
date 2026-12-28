@@ -65,7 +65,7 @@ HTML = r'''<!DOCTYPE html>
 
         <footer class="statusbar">
             <span id="statusText">SPARK Studio ready</span>
-            <span>SPARK 0.4.0</span>
+            <span>SPARK 0.4.2</span>
         </footer>
     </div>
 

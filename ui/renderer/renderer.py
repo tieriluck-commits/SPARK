@@ -3,7 +3,7 @@ from pathlib import Path
 
 import webview
 
-from ui.runtime.ui_runtime import UIRuntime
+from ui.runtime.ui_runtime import UIRuntime, UIRuntimeError
 from ui.runtime.ui_bridge import UIBridge
 
 
@@ -16,7 +16,14 @@ class UIRenderer:
     def __init__(self):
         self.runtime = UIRuntime()
 
-    def open(self, program, vm, css_path="style.css"):
+    def open(
+        self,
+        program,
+        vm,
+        css_path=None,
+        css_source=None,
+        start=True
+    ):
         window_element = next(
             (
                 element
@@ -44,7 +51,9 @@ class UIRenderer:
         height = properties.get("height", 600)
 
         if (
-            not isinstance(width, int)
+            isinstance(width, bool)
+            or isinstance(height, bool)
+            or not isinstance(width, int)
             or not isinstance(height, int)
             or width < 200
             or height < 150
@@ -53,17 +62,59 @@ class UIRenderer:
                 "Window dimensions must be valid integers"
             )
 
-        css_file = Path(css_path).resolve()
+        try:
+            if css_source is not None:
+                if not isinstance(css_source, str):
+                    raise UIRendererError(
+                        "CSS source must be a string"
+                    )
 
-        if not css_file.is_file():
-            raise UIRendererError(
-                f"CSS file not found: {css_file}"
-            )
+                html = self.runtime.render(
+                    program,
+                    css_path=None
+                )
 
-        html = self.runtime.render(
-            program,
-            css_path=css_file.as_uri()
-        )
+                if css_source.strip():
+                    safe_css = css_source.replace(
+                        "</style",
+                        "<\\/style"
+                    ).replace(
+                        "</STYLE",
+                        "<\\/STYLE"
+                    )
+
+                    style_tag = (
+                        "<style>\n"
+                        + safe_css
+                        + "\n</style>"
+                    )
+
+                    html = html.replace(
+                        "</head>",
+                        style_tag + "\n</head>",
+                        1
+                    )
+
+            else:
+                resolved_css = None
+
+                if css_path:
+                    candidate = Path(css_path).resolve()
+
+                    if not candidate.is_file():
+                        raise UIRendererError(
+                            f"CSS file not found: {candidate}"
+                        )
+
+                    resolved_css = candidate.as_uri()
+
+                html = self.runtime.render(
+                    program,
+                    css_path=resolved_css
+                )
+
+        except UIRuntimeError as error:
+            raise UIRendererError(str(error)) from error
 
         bridge = UIBridge(vm)
 
@@ -127,7 +178,7 @@ class UIRenderer:
         else:
             html += script
 
-        webview.create_window(
+        window = webview.create_window(
             title=title,
             html=html,
             width=width,
@@ -135,4 +186,7 @@ class UIRenderer:
             js_api=bridge
         )
 
-        webview.start()
+        if start:
+            webview.start()
+
+        return window

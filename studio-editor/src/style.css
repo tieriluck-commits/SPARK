@@ -1,4 +1,7 @@
-* { box-sizing: border-box; }
+
+* {
+    box-sizing: border-box;
+}
 
 :root {
     --editor: #1e1e1e;
@@ -8,6 +11,7 @@
     --text: #d4d4d4;
     --muted: #858585;
     --flame: #f59e0b;
+
     font-family: "Gantari", "Segoe UI", sans-serif;
     font-size: 13px;
     color: var(--text);
@@ -15,13 +19,37 @@
     color-scheme: dark;
 }
 
-html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-#app { display: flex; flex-direction: column; }
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
 
-button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline-offset: -1px; }
+#app {
+    display: flex;
+    flex-direction: column;
+}
 
-/* barra in alto */
+button {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 1px solid var(--flame);
+    outline-offset: -1px;
+}
+
+/* Barra superiore */
+
 .topbar {
     height: 40px;
     flex-shrink: 0;
@@ -30,20 +58,65 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline
     padding: 0 10px 0 13px;
     border-bottom: 1px solid var(--line);
 }
-.brand { display: flex; align-items: center; gap: 9px; margin-right: 22px; }
-.brand img { display: block; }
-.brand-name { font-size: 14px; font-weight: 700; }
 
-.filemenu { display: flex; gap: 2px; }
-.filemenu button { height: 28px; padding: 0 10px; border-radius: 4px; }
-.filemenu button:hover { background: var(--hover); color: #fff; }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: 22px;
+}
 
-.run { margin-left: auto; height: 28px; padding: 0 12px; border-radius: 4px; color: #89d185; font-weight: 700; }
-.run:hover { background: var(--hover); }
-.run:active, .filemenu button:active { background: #333; }
+.brand img {
+    display: block;
+}
 
-/* barra laterale stretta */
-.layout { flex: 1; min-height: 0; display: flex; }
+.brand-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.filemenu {
+    display: flex;
+    gap: 2px;
+}
+
+.filemenu button {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 4px;
+}
+
+.filemenu button:hover {
+    background: var(--hover);
+    color: #fff;
+}
+
+.run {
+    margin-left: auto;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 4px;
+    color: #89d185;
+    font-weight: 700;
+}
+
+.run:hover {
+    background: var(--hover);
+}
+
+.run:active,
+.filemenu button:active {
+    background: #333;
+}
+
+/* Layout principale */
+
+.layout {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
 .rail {
     width: 46px;
     flex-shrink: 0;
@@ -52,9 +125,28 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline
     border-right: 1px solid var(--line);
     padding-top: 4px;
 }
-.rail a { position: relative; height: 44px; display: grid; place-items: center; color: var(--muted); }
-.rail a:hover { color: #fff; }
-.rail svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+
+.rail a {
+    position: relative;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+}
+
+.rail a:hover {
+    color: #fff;
+}
+
+.rail svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
 .rail a::after {
     content: attr(data-tip);
     position: absolute;
@@ -70,11 +162,32 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline
     pointer-events: none;
     opacity: 0;
 }
-.rail a:hover::after, .rail a:focus-visible::after { opacity: 1; transition: opacity .1s .3s; }
 
-/* editor e output, a filo */
-.workspace { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.editor-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--editor); }
+.rail a:hover::after,
+.rail a:focus-visible::after {
+    opacity: 1;
+    transition: opacity .1s .3s;
+}
+
+/* Workspace */
+
+.workspace {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--editor);
+}
+
+/* Barra schede */
 
 .panel-header {
     height: 34px;
@@ -83,21 +196,94 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline
     justify-content: space-between;
     align-items: stretch;
     background: var(--chrome);
+    border-bottom: 1px solid var(--line);
 }
-.tab {
+
+.editor-tabs {
+    height: 34px;
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.editor-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.editor-tab {
+    position: relative;
+    min-width: 110px;
+    max-width: 190px;
+    height: 34px;
     display: flex;
     align-items: center;
-    min-width: 150px;
-    padding: 0 16px;
-    border-top: 1px solid var(--flame);
+    justify-content: flex-start;
+    padding: 0 15px;
     border-right: 1px solid var(--line);
+    border-top: 1px solid transparent;
+    background: var(--chrome);
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition:
+        background .12s ease,
+        color .12s ease;
+}
+
+.editor-tab:hover {
+    background: #222;
+    color: var(--text);
+}
+
+.editor-tab.active {
+    border-top-color: var(--flame);
     background: var(--editor);
     color: #fff;
 }
-#fileStatus { align-self: center; padding-right: 14px; color: var(--muted); font-size: 12px; }
-#editor { flex: 1; min-height: 0; width: 100%; }
 
-.output-panel { height: 180px; flex-shrink: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.editor-tab.modified {
+    color: #e6b45e;
+}
+
+.editor-tab.active.modified {
+    color: #fff;
+}
+
+#fileStatus {
+    flex-shrink: 0;
+    align-self: center;
+    padding: 0 14px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Monaco */
+
+#editor {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background {
+    background-color: var(--editor) !important;
+}
+
+/* Output */
+
+.output-panel {
+    height: 180px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+}
+
 .output-header {
     height: 32px;
     flex-shrink: 0;
@@ -107,8 +293,16 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline
     padding: 0 14px;
     font-weight: 600;
 }
-#clearButton { color: var(--muted); font-size: 12px; font-weight: 400; }
-#clearButton:hover { color: #fff; }
+
+#clearButton {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+#clearButton:hover {
+    color: #fff;
+}
 
 #output {
     flex: 1;
@@ -122,8 +316,17 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-#output:empty::before { content: "Program output will appear here."; color: var(--muted); }
-#output.error { color: #f48771; }
+
+#output:empty::before {
+    content: "Program output will appear here.";
+    color: var(--muted);
+}
+
+#output.error {
+    color: #f48771;
+}
+
+/* Barra inferiore */
 
 .statusbar {
     height: 23px;
@@ -137,6 +340,23 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--flame); outline
     font-size: 12px;
 }
 
-.monaco-editor,
-.monaco-editor .margin,
-.monaco-editor-background { background-color: var(--editor) !important; }
+/* Schermi stretti */
+
+@media (max-width: 700px) {
+    .brand {
+        margin-right: 8px;
+    }
+
+    .editor-tab {
+        min-width: 85px;
+        padding: 0 10px;
+    }
+
+    #fileStatus {
+        padding: 0 7px;
+    }
+
+    .filemenu button {
+        padding: 0 7px;
+    }
+}

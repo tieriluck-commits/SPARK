@@ -175,7 +175,7 @@
                            RenderOptions.BitmapScalingMode="HighQuality"/>
                     <TextBlock Text="SPARK" FontFamily="{StaticResource Display}" FontWeight="Bold"
                                FontSize="44" HorizontalAlignment="Center" Margin="0,18,0,0"/>
-                    <TextBlock Text="Version 0.4.0, Windows 64-bit" FontSize="13"
+                    <TextBlock Text="Version 0.4.2, Windows 64-bit" FontSize="13"
                                Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
                 </StackPanel>
             </DockPanel>

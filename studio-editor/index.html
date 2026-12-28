@@ -38,12 +38,15 @@
             </aside>
 
             <main class="workspace">
-                <section class="editor-panel">
-                    <div class="panel-header">
-                        <div class="tab"><span id="fileName">untitled.spark</span></div>
-                        <span id="fileStatus">Ready</span>
-                    </div>
-                    <div id="editor"></div>
+               <section class="editor-panel">
+    <div class="panel-header">
+        <div id="editorTabs" class="editor-tabs"></div>
+        <span id="fileName" hidden></span>
+        <span id="fileStatus">Ready</span>
+    </div>
+
+    <div id="editor"></div>
+</section>
                 </section>
 
                 <section class="output-panel">
@@ -58,7 +61,7 @@
 
         <footer class="statusbar">
             <span id="statusText">SPARK Studio ready</span>
-            <span>SPARK 0.4.0</span>
+            <span>SPARK 0.4.2</span>
         </footer>
     </div>
 

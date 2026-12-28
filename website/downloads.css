@@ -1,0 +1,19 @@
+.install h1 { font-size: clamp(30px, 4.5vw, 52px); letter-spacing: -0.035em; }
+.release { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 56px; align-items: start; margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--border); }
+.release .download-panel { position: static; }
+.release .download-panel h2 { margin: 8px 0 22px; font-size: 28px; }
+.release-tag { font: 700 12px var(--font-code); color: var(--yellow); }
+@media (max-width: 900px) {
+    .release { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+.table-wrap { overflow-x: auto; margin-top: 36px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+.versions { width: 100%; border-collapse: collapse; white-space: nowrap; text-align: left; }
+.versions th, .versions td { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.versions thead th { font-size: 13px; color: var(--text-muted); }
+.versions tbody tr:last-child > * { border-bottom: 0; }
+.versions tbody tr:hover { background: var(--surface-hover); }
+.versions a { color: var(--accent); font-weight: 700; }
+.versions a:hover { text-decoration: underline; }
+.badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge.latest { background: #d9f7e5; color: #12663a; }
+.badge.old { background: var(--surface-hover); color: var(--text-muted); }

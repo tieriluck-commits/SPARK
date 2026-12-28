@@ -339,7 +339,7 @@ public partial class MainWindow : Window
             StatusText.Text = "Installation completed!";
 
             MessageBox.Show(
-                "SPARK 0.4.0 and SPARK Studio have been installed successfully.",
+                "SPARK 0.4.2 and SPARK Studio have been installed successfully.",
                 "SPARK Setup",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
